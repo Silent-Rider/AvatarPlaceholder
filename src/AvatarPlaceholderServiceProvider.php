@@ -17,5 +17,9 @@ class AvatarPlaceholderServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__ . '/../resources/views/components', 'avatar-placeholder');
         Blade::component('avatar-placeholder', AvatarPlaceholder::class);
+
+        $this->publishes([
+            __DIR__ . '/../config/avatar-placeholder.php' => config_path('avatar-placeholder.php'),
+        ], 'avatar-placeholder.config');
     }
 }
